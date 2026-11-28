@@ -39,7 +39,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cu
 .seg.big{padding:4px}.seg.big button{padding:10px 18px;font-size:1rem;min-height:46px}
 
 
-.howto{list-style:none;margin:6px 0 14px;padding:0;display:flex;gap:8px;flex-wrap:wrap}.howto li{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 6px;font-size:.95rem;color:#38446a}.howto i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem;flex:none}
+.howto-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:14px 0}.howto-row>.howto{margin:0}.howto{list-style:none;margin:6px 0 14px;padding:0;display:flex;gap:8px;flex-wrap:wrap}.howto li{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 6px;font-size:.95rem;color:#38446a}.howto i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem;flex:none}
 .mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}.mode-switch button{display:flex;align-items:center;gap:14px;text-align:left;border:2px solid var(--line2);background:#fff;border-radius:18px;padding:14px 18px;min-height:88px;box-shadow:var(--shadow);transition:border-color .15s,background .15s}.mode-switch button:hover{border-color:#aab2ea}.mode-switch b{display:block;font-size:1.25rem;letter-spacing:-.01em}.mode-switch small{display:block;color:var(--muted);font-size:.9rem;line-height:1.35}.ms-ico{font-size:1.8rem;width:52px;height:52px;border-radius:14px;background:var(--accent-soft);display:grid;place-items:center;flex:none}
 .mode-switch button.active{border-color:var(--accent);background:linear-gradient(135deg,#f3f4ff,#fff);box-shadow:0 0 0 3px #4b57d126,var(--shadow)}.mode-switch button.active b{color:var(--accent-d)}.mode-switch button.active .ms-ico{background:var(--accent);filter:saturate(1.1)}
 .pick-head{font-size:1rem;margin:0 0 10px;color:#38446a}
@@ -203,6 +203,7 @@ dialog{border:0;border-radius:18px;box-shadow:0 24px 80px #14173855;padding:0;wi
 
 <link rel="stylesheet" href="https://itsdrdan.github.io/games/brand/itsdrdan.css">
 <script src="https://itsdrdan.github.io/games/brand/chemparse.v2.js"></script><!-- shared number reading (never edited; a change is a new version) -->
+<script src="https://itsdrdan.github.io/games/brand/tour.v1.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
 <script src="https://itsdrdan.github.io/games/brand/icons.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
 <style>/* sweep 2026-11-05: keep the top bar inside a 375px phone screen */@media(max-width:400px){.tb{gap:5px;padding:0 8px}.seg button{padding:6px 8px}.tb-streak{padding:5px 7px}.tb-btn{padding:6px 9px}.tb-brand img{width:34px;height:34px}}</style>
@@ -240,7 +241,7 @@ function qbWhy(item,picked,ctx){try{return window.QBWhy?(QBWhy.reason(item,picke
 
 <div class="wrap">
  <section class="intro"><div class="intro-title"><img class="intro-mascot" src="assets/mascot/moley-idle.webp" alt="Moley the mole in a lab coat, wearing safety goggles and holding a flask" width="96" height="96"><div><p class="eyebrow">Dr. Dan · CHEM 3A &amp; 1A</p><h1>Stoichiometry Quest</h1><p class="lede">Turn grams, moles, and liters into answers, one small step at a time.</p></div></div></section>
- <ol class="howto" aria-label="How to play"><li><i>1</i><span>Pick your class</span></li><li><i>2</i><span>Pick Learn or Practice</span></li><li><i>3</i><span>Follow the <b>blue bar</b></span></li></ol>
+ <div class="howto-row"><ol class="howto" aria-label="How to play"><li><i>1</i><span>Pick your class</span></li><li><i>2</i><span>Pick Learn or Practice</span></li><li><i>3</i><span>Follow the <b>blue bar</b></span></li></ol><div id="tourSlot"></div></div>
  <div class="mode-switch" id="viewTabs" role="tablist" aria-label="Study mode">
   <button type="button" role="tab" data-view="learn"><span class="ms-ico" aria-hidden="true">🧭</span><span><b>Learn Trail</b><small>New to this? Watch an example, then solve one step by step.</small></span></button>
   <button type="button" role="tab" data-view="practice"><span class="ms-ico" aria-hidden="true">🎯</span><span><b>Practice Quests</b><small>Ready? Solve mixed problems on your own and earn XP.</small></span></button>
@@ -1200,6 +1201,19 @@ byId('reference').onclick=()=>byId('referenceDialog').showModal();byId('closeRef
  /* deep links for the demo library: ?quest=limiting opens that Practice Quest (any quest id this course has); &tray=1 makes every Limiting Reactants question a Tray lab */
  let dq='',dt='';try{const u=new URLSearchParams(location.search);dq=(u.get('quest')||'').toLowerCase();dt=u.get('tray')||'';}catch(e){}
  if(dq&&questModes.some(([id])=>id===dq)&&(c==='1A'||!['reaction','challenge'].includes(dq))){state.mode=dq;state.trayOnly=dq==='limiting'&&dt==='1';renderModes();setView('practice');ensurePlayVisible();}
+ /* first-time tour (games/brand/tour.v1.js): once per device for a new student; never over a ?quest= / ?tray= deep link (Demo Library); 🧭 Tour replays it.
+    Steps are picked when the tour starts, so only the parts on screen now are counted (Learn shows the trail, Practice shows the quests). */
+ const TOUR=[
+  ['#course','Pick your class first: <b>CHEM 3A</b> or <b>CHEM 1A</b>. It sets which problems you get.'],
+  ['#viewTabs','<b>Learn Trail</b> teaches one idea at a time. <b>Practice Quests</b> are mixed problems on your own for XP. New? Start with Learn Trail.'],
+  ['#trail','The levels on the trail. Start at <b>Level 1</b> and go in order.'],
+  ['#modeGrid','Pick a quest. Each quest is one kind of problem, like <b>Mass Quest</b> or <b>Limiting Reactants</b>. <b>Mixed Practice</b> has a little of everything.'],
+  ['#trailSteps','Each level has three steps: <b>Watch</b> an example, <b>Try with help</b>, then <b>On your own</b> for double points.'],
+  ['#coach','The <b>blue bar</b> always says what to do next. Stuck? Read it first.'],
+  ['#play .actions','<b>💡 Hint</b> gives a clue. <b>🧭 Solution</b> shows the worked answer, but that problem earns less XP.'],
+  ['#videoSection','🎬 <b>Video lessons</b> from Dr. Dan, picked for the question you are on. Tap to open.'],
+  ['#reference','📘 <b>Yellow Sheet</b>: the periodic table, conversions, and constants. Molar masses come from here.']];
+ if(window.ddTour)ddTour.init({id:'stoichiometry',button:'#tourSlot',isNew:()=>!P.attempts&&!P.xp,auto:()=>!dq&&!dt,steps:()=>TOUR.filter(([q])=>{const e=document.querySelector(q);return e&&e.getClientRects().length})});
 })();
 
 </script><script>/* sig-fig "close" state: tint the answer box yellow while the yellow notice shows */(()=>{const fb=document.getElementById("feedback"),a=document.getElementById("answer");if(!fb||!a)return;new MutationObserver(()=>a.classList.toggle("sf-close",fb.classList.contains("close"))).observe(fb,{attributes:true,attributeFilter:["class"]});})();</script>
