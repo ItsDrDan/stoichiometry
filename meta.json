@@ -25,5 +25,12 @@
     "gas stoichiometry at STP",
     "XP and achievements"
   ],
-  "status": "working"
+  "status": "working",
+  "provides": [
+    {
+      "what": "Stoichiometry Tray",
+      "where": "index.html",
+      "use": "Copy the code from index.html (search for \"Tray\")"
+    }
+  ]
 }
