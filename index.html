@@ -203,7 +203,7 @@ dialog{border:0;border-radius:18px;box-shadow:0 24px 80px #14173855;padding:0;wi
 
 <link rel="stylesheet" href="https://itsdrdan.github.io/games/brand/itsdrdan.css">
 <script src="https://itsdrdan.github.io/games/brand/chemparse.v2.js"></script><!-- shared number reading (never edited; a change is a new version) -->
-<script src="https://itsdrdan.github.io/games/brand/tour.v1.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
+<script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
 <script src="https://itsdrdan.github.io/games/brand/icons.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
 <style>/* sweep 2026-11-05: keep the top bar inside a 375px phone screen */@media(max-width:400px){.tb{gap:5px;padding:0 8px}.seg button{padding:6px 8px}.tb-streak{padding:5px 7px}.tb-btn{padding:6px 9px}.tb-brand img{width:34px;height:34px}}</style>
@@ -1207,7 +1207,7 @@ byId('reference').onclick=()=>byId('referenceDialog').showModal();byId('closeRef
  /* deep links for the demo library: ?quest=limiting opens that Practice Quest (any quest id this course has); &tray=1 makes every Limiting Reactants question a Tray lab */
  let dq='',dt='';try{const u=new URLSearchParams(location.search);dq=(u.get('quest')||'').toLowerCase();dt=u.get('tray')||'';}catch(e){}
  if(dq&&questModes.some(([id])=>id===dq)&&(c==='1A'||!['reaction','challenge'].includes(dq))){state.mode=dq;state.trayOnly=dq==='limiting'&&dt==='1';renderModes();setView('practice');ensurePlayVisible();}
- /* first-time tour (games/brand/tour.v1.js): once per device for a new student; never over a ?quest= / ?tray= deep link (Demo Library); 🧭 Tour replays it.
+ /* first-time tour (games/brand/tour.v2.js): once per device for a new student; never over a ?quest= / ?tray= deep link (Demo Library); 🧭 Tour replays it.
     Steps are picked when the tour starts, so only the parts on screen now are counted (Learn shows the trail, Practice shows the quests). */
  const TOUR=[
   ['#course','Pick your class first: <b>CHEM 3A</b> or <b>CHEM 1A</b>. It sets which problems you get.'],
