@@ -206,6 +206,7 @@ dialog{border:0;border-radius:18px;box-shadow:0 24px 80px #14173855;padding:0;wi
 <script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
 <script src="https://itsdrdan.github.io/games/brand/icons.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
+<script src="https://itsdrdan.github.io/games/brand/party.v1.js" defer></script>
 <style>/* sweep 2026-11-05: keep the top bar inside a 375px phone screen */@media(max-width:400px){.tb{gap:5px;padding:0 8px}.seg button{padding:6px 8px}.tb-streak{padding:5px 7px}.tb-btn{padding:6px 9px}.tb-brand img{width:34px;height:34px}}</style>
 <style>/* sweep 2026-11-05: top bar fits tablet and Canvas widths */@media(max-width:800px){.tb-brand span,.tb-btn span{display:none}}
 /* Limiting-Reactant Tray */
@@ -1136,7 +1137,7 @@ function checkSetup(){const stage=currentStage();if(state.slots.includes(null)){
 
 /* ================= Celebration ================= */
 let lastCelebration='',celebrationFrame=0;const celebrationColors=['#ff5e78','#ffb938','#5bd3bd','#6680f4','#b882ed','#ff83c0'];
-function celebrate(){if(reduceMotion()||document.visibilityState==='hidden')return;const canvas=byId('celebrationCanvas'),ctx=canvas.getContext('2d');if(!ctx)return;
+function celebrate(){if(reduceMotion()||document.visibilityState==='hidden')return;if(window.ddParty&&ddParty.celebrate())return;/* shared celebrations (games/brand/party.v1.js) */const canvas=byId('celebrationCanvas'),ctx=canvas.getContext('2d');if(!ctx)return;
  const effects=['confetti','fireworks','balloons'].filter(x=>x!==lastCelebration),effect=effects[Math.floor(Math.random()*effects.length)];lastCelebration=effect;cancelAnimationFrame(celebrationFrame);
  const w=window.innerWidth,h=(window.ddView&&ddView.screen?ddView.screen().height:window.innerHeight),dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.hidden=false;ctx.setTransform(dpr,0,0,dpr,0,0);
  const random=(a,b)=>a+Math.random()*(b-a),col=()=>celebrationColors[Math.floor(random(0,celebrationColors.length))],duration=effect==='balloons'?4400:effect==='fireworks'?2800:3500;
