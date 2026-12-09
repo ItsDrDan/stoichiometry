@@ -243,11 +243,11 @@ function qbWhy(item,picked,ctx){try{return window.QBWhy?(QBWhy.reason(item,picke
 
 <div class="wrap">
  <section class="intro"><div class="intro-title"><img class="intro-mascot" src="assets/mascot/moley-idle.webp" alt="Moley the mole in a lab coat, wearing safety goggles and holding a flask" width="96" height="96"><div><p class="eyebrow">Dr. Dan · CHEM 3A &amp; 1A</p><h1>Stoichiometry Quest</h1><p class="lede">Turn grams, moles, and liters into answers, one small step at a time.</p></div></div></section>
- <ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Pick your class</span></li><li><i>2</i><span>Pick <b>Learn</b> or <b>Practice</b></span></li><li><i>3</i><span>Follow the <b>blue bar</b></span></li></ol>
+ <ol class="dd-steps dd-path" aria-label="Your path"><li><i>1</i><span><b>Learn Trail</b> first</span></li><li><i>2</i><span>Then <b>Practice</b></span></li><li><i>3</i><span>Stuck? <b>Videos</b></span></li></ol>
  <div class="dd-help"><div id="tourSlot"></div><details class="dd-tips"><summary>More tips</summary><ul><li>The <b>blue bar</b> always says what to do next.</li><li><b>Learn Trail</b>: start at Level 1. Each level is Watch → Try with help → On your own.</li><li><b>💡 Hint</b> gives a clue. <b>👀 Show answer</b> shows the worked answer, but that problem earns less XP.</li><li><b>Skip ↻</b> gives you a different problem.</li><li>Type powers of ten as <b>3.45E22</b> or <b>3.45*10^22</b>. Molar masses come from the 📘 <b>Yellow Sheet</b>.</li></ul></details></div>
  <div class="mode-switch" id="viewTabs" role="tablist" aria-label="Study mode">
-  <button type="button" role="tab" data-view="learn"><span class="ms-ico" aria-hidden="true">🥾</span><span><b>Learn Trail</b><small>New to this? Watch an example, then solve one step by step.</small></span></button>
-  <button type="button" role="tab" data-view="practice"><span class="ms-ico" aria-hidden="true">🎯</span><span><b>Practice Quests</b><small>Ready? Solve mixed problems on your own and earn XP.</small></span></button>
+  <button type="button" role="tab" data-view="learn"><span class="ms-ico" aria-hidden="true">🥾</span><span><b>Learn Trail<span class="dd-start" id="startHere">Start here</span></b><small>Learn one idea at a time: watch an example, then solve one step by step.</small></span></button>
+  <button type="button" role="tab" data-view="practice"><span class="ms-ico" aria-hidden="true">🎯</span><span><b>Practice Quests</b><small>After the trail: mixed problems on your own, for XP.</small></span></button>
  </div>
  <section id="learnView" aria-label="Learn Trail levels"><h2 class="pick-head" id="courseNote"></h2><div class="picker" id="trail"></div><p class="swipe-hint">Swipe for more levels →</p></section>
  <section id="practiceView" aria-label="Practice quests" hidden><h2 class="pick-head">Choose a quest</h2><nav class="picker" id="modeGrid" aria-label="Choose a practice quest"></nav><p class="swipe-hint">Swipe for more quests →</p></section>
@@ -1222,15 +1222,18 @@ byId('reference').onclick=()=>byId('referenceDialog').showModal();byId('closeRef
  /* first-time tour (games/brand/tour.v2.js): once per device for a new student; never over a ?quest= / ?tray= deep link (Demo Library); 🧭 Tour replays it.
     Steps are picked when the tour starts, so only the parts on screen now are counted (Learn shows the trail, Practice shows the quests). */
  const TOUR=[
-  ['#course','Pick your class first: <b>CHEM 3A</b> or <b>CHEM 1A</b>. It sets which problems you get.'],
-  ['#viewTabs','<b>Learn Trail</b> teaches one idea at a time. <b>Practice Quests</b> are mixed problems on your own for XP. New? Start with Learn Trail.'],
-  ['#trail','The levels on the trail. Start at <b>Level 1</b> and go in order.'],
+  ['#course','First, pick your class: <b>CHEM 3A</b> or <b>CHEM 1A</b>. It sets which problems you get.'],
+  ['#viewTabs','There are two ways to study. <b>Learn Trail</b> (start here) teaches one idea at a time. <b>Practice Quests</b> come after: mixed problems on your own, for XP.'],
+  ['#trail','The <b>Learn Trail</b> is a row of levels, one idea each. Start at <b>Level 1</b> and go in order. Swipe to see the rest. A level fills up as you master it.'],
   ['#modeGrid','Pick a quest. Each quest is one kind of problem, like <b>Mass Quest</b> or <b>Limiting Reactants</b>. <b>Mixed Practice</b> has a little of everything.'],
-  ['#trailSteps','Each level has three steps: <b>Watch</b> an example, <b>Try with help</b>, then <b>On your own</b> for double points.'],
+  ['#trailSteps','Every level has the same 3 steps. <b>1 Watch</b>: read a solved example, no typing. <b>2 Try with help</b>: solve one small step at a time. <b>3 On your own</b>: the whole problem, double points.'],
   ['#coach','The <b>blue bar</b> always says what to do next. Stuck? Read it first.'],
-  ['#play .actions','<b>💡 Hint</b> gives a clue. <b>👀 Show answer</b> shows the worked answer, but that problem earns less XP. After a right answer, <b>Next question →</b> shows up right under the explanation.'],
-  ['#next','Want a different problem? Tap <b>Skip ↻</b>.'],
-  ['#reference','📘 <b>Yellow Sheet</b>: the periodic table, conversions, and constants. Molar masses come from here.']];
+  ['#play .actions','Stuck on a problem? <b>💡 Hint</b> gives a clue. <b>👀 Show answer</b> shows the worked answer (less XP). After a right answer, <b>Next question →</b> shows up under the explanation.'],
+  ['#next','<b>Skip ↻</b> gives you a different problem.'],
+  ['#videoSection','🎬 <b>Video lessons</b>: still stuck? A short lesson from Dr. Dan, picked for the problem you are on.'],
+  ['#reference','📘 <b>Yellow Sheet</b>: the periodic table, conversions, and constants. Molar masses come from here.'],
+  ['.dd-tips','<b>More tips</b> has the small how-to, like typing powers of ten.']];
+ if(P.attempts||P.xp)byId('startHere').remove(); /* "Start here" only for a new student */
  if(window.ddTour)ddTour.init({id:'stoichiometry',button:'#tourSlot',isNew:()=>!P.attempts&&!P.xp,auto:()=>!dq&&!dt,steps:()=>TOUR.filter(([q])=>{const e=document.querySelector(q);return e&&e.getClientRects().length})});
 })();
 
@@ -1240,6 +1243,7 @@ byId('reference').onclick=()=>byId('referenceDialog').showModal();byId('closeRef
 #play .actions{grid-template-columns:1fr 1fr;gap:8px}#play .actions .btn{flex-direction:row;gap:6px;font-size:15px;padding:10px 12px;min-height:48px}#play .actions .dd-btn-quiet{min-height:44px;font-size:14px}
 .next-row #skipQ{margin-right:auto}
 .play-head .btn.dd-btn-quiet{width:auto;flex:none}
+.dd-path>li{flex:1 1 0}
 </style>
 <script>/* Sideways-scrolling equations can be reached and scrolled with the keyboard. */(function(){function f(){document.querySelectorAll('.equation').forEach(function(e){if(e.scrollWidth>e.clientWidth+1){e.tabIndex=0;e.setAttribute('role','group');e.setAttribute('aria-label','Equation, scrolls sideways')}else if(e.hasAttribute('tabindex')){e.removeAttribute('tabindex');e.removeAttribute('role');e.removeAttribute('aria-label')}})}var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(f,120)}).observe(document.body,{childList:true,subtree:true});addEventListener('resize',f);f()})();</script>
 </body></html>
