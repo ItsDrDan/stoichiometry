@@ -46,7 +46,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cu
 .stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stepper button{display:flex;align-items:center;gap:9px;border:1px solid var(--line2);background:#f7f8fc;border-radius:12px;padding:8px 11px;text-align:left;min-height:52px;color:var(--muted);font-size:.9rem;line-height:1.25}.stepper button span{width:26px;height:26px;border-radius:50%;background:#e4e7f2;color:#59647f;display:grid;place-items:center;font-weight:800;flex:none}.stepper button b{display:block;color:var(--ink);font-size:.95rem}.stepper button.on{border:2px solid var(--accent);background:#fff}.stepper button.on span{background:var(--accent);color:#fff}.stepper button.done span{background:#3a9a71;color:#fff}
 .coach{display:flex;gap:10px;align-items:flex-start;background:#4b57d1;color:#fff;border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:1.04rem;font-weight:600;line-height:1.4;box-shadow:0 6px 18px #4b57d133}.coach:empty{display:none}.coach .c-ico{font-size:1.3rem;line-height:1.1}
 .coach-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}.coach-row .coach{flex:1;margin-bottom:0}.coach-row:has(>.coach:empty){display:none}
-.fb-row{display:flex;align-items:center;gap:10px;margin-top:14px}.fb-row .feedback{flex:1;margin-top:0}.fb-row:not(:has(>.feedback.good,>.feedback.bad,>.feedback.info,>.feedback.close)){display:none}
+.fb-row{display:flex;align-items:center;gap:10px;margin-top:14px}.fb-row .feedback{flex:1;margin-top:0;min-width:0}.fb-row:not(:has(>.feedback.good,>.feedback.bad,>.feedback.info,>.feedback.close)){display:none}
 .moley-mood{width:64px;height:64px;flex:none;object-fit:contain}.moley-mood.pop{animation:moleyPop .45s cubic-bezier(.2,1.6,.4,1)}@keyframes moleyPop{from{transform:scale(.8)}}
 @media(max-width:680px){.moley-mood{width:52px;height:52px}}@media(prefers-reduced-motion:reduce){.moley-mood.pop{animation:none}}
 .badge .bi{position:relative}.badge .bi .lk{position:absolute;right:-3px;bottom:-3px;font-size:.85rem;line-height:1}
@@ -87,7 +87,7 @@ main.panel{padding:22px;scroll-margin-top:calc(var(--topbar) + 10px)}
 .ex-label{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
 .idea{display:flex;gap:11px;background:var(--amber);border:1px solid var(--amber-line);border-radius:var(--r-sm);padding:12px 14px;margin-bottom:14px;color:#5b4714;font-size:.97rem}.idea>span{font-size:1.15rem}
 .ex-steps{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:9px}.ex-steps li{border:1px solid var(--line);background:#fff;border-radius:var(--r-sm);padding:12px 14px;animation:pop .25s ease;scroll-margin-top:calc(var(--topbar) + 20px)}
-.ex-title{font-weight:750;color:var(--accent-d);font-size:.9rem}.ex-ask{color:var(--muted);margin:2px 0 8px}.work{overflow-x:auto;white-space:nowrap;padding:8px 10px;background:#f4f5fc;border-radius:9px;font-family:var(--serif);font-size:1.05rem}
+.ex-title{font-weight:750;color:var(--accent-d);font-size:.9rem}.ex-ask{color:var(--muted);margin:2px 0 8px}.work{overflow-x:auto;white-space:normal;padding:8px 10px;background:#f4f5fc;border-radius:9px;font-family:var(--serif);font-size:1.05rem}
 .ex-answer{margin-top:10px;padding:12px 14px;border-radius:var(--r-sm);background:var(--mint);border:1px solid var(--mint-line);color:var(--mint-ink)}
 .ex-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 @keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
@@ -98,7 +98,7 @@ main.panel{padding:22px;scroll-margin-top:calc(var(--topbar) + 10px)}
 .guide-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:2px 2px 9px;font-size:.92rem}.guide-head span{color:var(--faint);font-weight:650}
 .guide-steps{list-style:none;margin:0;padding:0;display:grid;gap:7px}.guide-steps li{border-radius:var(--r-sm);padding:10px 12px;border:1px solid var(--line);background:#fff;scroll-margin-top:calc(var(--topbar) + 20px)}
 .guide-steps li.later{background:#f6f7fa;color:var(--faint);padding:8px 12px}.guide-steps li.done{background:#f3fbf7;border-color:#cbe9db}.guide-steps li.current{border:2px solid #8b95ee;box-shadow:0 4px 14px #4b57d114}
-.g-title{font-weight:750;font-size:.88rem}.done .g-title{color:var(--mint-ink)}.g-work{overflow-x:auto;white-space:nowrap;font-family:var(--serif);margin-top:3px}.g-ask{margin:3px 0 7px}
+.g-title{font-weight:750;font-size:.88rem}.done .g-title{color:var(--mint-ink)}.g-work{overflow-x:auto;white-space:normal;font-family:var(--serif);margin-top:3px}.g-ask{margin:3px 0 7px}
 .g-setup{overflow-x:auto;white-space:nowrap;padding:8px 10px;margin:6px 0;background:#f4f5fc;border-radius:9px;font-family:var(--serif);font-size:1.04rem}
 .g-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}.g-row input{flex:1;min-width:120px;max-width:240px;padding:10px 12px;border:1px solid var(--line2);border-radius:11px;font-size:1.05rem;min-height:48px;background:#fff}.g-row .unit{color:var(--muted);font-weight:650}
 .g-note{font-size:.78rem;color:var(--faint);margin-top:5px}.g-msg{margin-top:6px;border-radius:9px;font-size:.9rem}.g-msg.bad{padding:8px 11px;background:var(--rose);color:var(--rose-ink)}.g-msg.info{padding:8px 11px;background:var(--amber);color:var(--amber-ink)}
@@ -117,7 +117,7 @@ main.panel{padding:22px;scroll-margin-top:calc(var(--topbar) + 10px)}
 .xp-pop{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:99px;background:#fff;color:#4a3fb0;font-weight:750;font-size:.9rem;animation:pop .35s ease}
 .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}.actions .btn{display:flex;align-items:center;justify-content:center;gap:7px}
 .detail.show{display:block;background:#fafaff;border:1px solid var(--line)}.detail h3{margin:0 0 6px;font-size:.98rem}.sol-steps{margin:6px 0;padding-left:22px}.sol-steps li{margin:6px 0;overflow-x:auto}.stepnote{font-size:.9rem;color:var(--muted);margin:7px 0}.final-line{color:var(--ink);font-size:1rem}
-.solution-chain{overflow-x:auto;white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;display:flex;align-items:center;gap:6px;font-family:var(--serif);font-size:1.04rem}
+.solution-chain{overflow-x:auto;white-space:normal;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;display:block;font-family:var(--serif);font-size:1.04rem}
 .next-row{display:flex;justify-content:flex-end;margin-top:16px}#bottomNext{min-width:220px}
 .note-small{font-size:.82rem;color:var(--faint);margin:14px 0 0}
 
@@ -204,6 +204,7 @@ dialog{border:0;border-radius:18px;box-shadow:0 24px 80px #14173855;padding:0;wi
 <link rel="stylesheet" href="https://itsdrdan.github.io/games/brand/itsdrdan.css">
 <script src="https://itsdrdan.github.io/games/brand/chemparse.v2.js"></script><!-- shared number reading (never edited; a change is a new version) -->
 <script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
+<script src="https://itsdrdan.github.io/games/brand/mathfmt.v1.js"></script><!-- shared OpenStax-style equations (display only) -->
 <script src="https://itsdrdan.github.io/games/brand/icons.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/party.v1.js" defer></script>
@@ -354,6 +355,15 @@ function fmt(x,s=3){return CP.fmt(x,s);}
 /* a comma that is not a thousands separator (2,5) is a decimal comma: not a number here */
 const decimalComma=raw=>CP.decimalComma(raw);
 function parseValue(raw){return CP.parseValue(raw);}
+/*MATHFMT-START*/
+/* OpenStax-style equations (shared games/brand/mathfmt.v1.js, display only: grading never reads it). mT: italic variables + stacked
+   fractions for prompts, hints, choices, feedback. mD: the same plus centered equation lines for worked steps and solutions.
+   mathEnd keeps a sentence period ("÷ 43.045. Round") out of a fraction's denominator, which the shared file would swallow. P, V, n, R, T, M are variables here (no phosphorus or
+   vanadium formulas in this game; m stays upright so "% (m/v)" reads as a label). */
+const MATH=window.ddMath?window.ddMath.config({vars:['P','V','n','R','T','M']}):null;
+const mathEnd=h=>String(h).replace(/(\d)\.(?= [A-Z]|$)/g,'$1\u2060.');
+const mT=h=>MATH&&h?MATH.ts(mathEnd(h)):h,mD=h=>MATH&&h?MATH.disp(mathEnd(h)):h,mEq=h=>MATH&&h?MATH.eq(MATH.ts(mathEnd(h))):h;
+/*MATHFMT-END*/
 function fhtml(f){return '<span class="formula">'+f.replace(/(\d+)/g,'<sub>$1</sub>')+'</span>';}
 function rxn(e){const side=a=>a.map(([f,n])=>(n===1?'':n+' ')+fhtml(f)).join(' + ');return side(e.lhs)+' &rarr; '+side(e.rhs);}
 function coeff(e,f){return [...e.lhs,...e.rhs].find(x=>x[0]===f)[1];}
@@ -484,7 +494,7 @@ function makeSolution(course){const e=pick(eqs.filter(x=>x.solution)),a=pick(e.l
  else {const v=measurement(25,95);given=part(v,'mL solution '+a);steps=[density(a,d),pctMM(a,p),massToMol(a),ratio(e,a,b),molToMass(b)];prompt=`A <span class="measure">${fmt(v)} mL</span> ${fhtml(a)} solution is <span class="measure">${fmt(p)}% (m/m)</span> and has density <span class="measure">${fmt(d)} g/mL</span>. What mass of ${fhtml(b)} forms?`;}
  const q=qbase(e,'Solution stoichiometry',prompt,given,steps,{sf});q.hints=['Use molarity for moles per liter, or the stated percent to find grams of solute.','The balanced equation connects moles of '+a+' to moles of '+b+'.','For % (m/m) from a volume, first use density to obtain grams of solution.'];return q;}
 const unknownGases=['He','Ne','Ar','Kr','Xe','H2','N2','O2','F2','Cl2','Br2','I2'];
-function makeGas(course){const kind=pick(course==='3A'?['volume','mass','stp','stp','identity']:['volume','mass','gasgas','stp','identity']);if(kind==='stp')return makeSTPPractice();if(kind==='identity'){const f=pick(unknownGases),T=(f==='Br2'||f==='I2')?650:measurement(295,385),P=measurement(.82,1.7),V=measurement(1.5,4.2),mass=Number((P*V*mm(f)/(R*T)).toPrecision(4));const prompt=`A <span class="measure">${fmt(mass,4)} g</span> unknown sample occupies <span class="measure">${fmt(V)} L</span> at <span class="measure">${fmt(P)} atm</span> and <span class="measure">${fmt(T)} K</span>. It is a noble gas or one of the seven diatomic elements. Identify its formula. (Br₂ and I₂ samples are heated for this question.)`;return {e:null,mode:'Gas identity',prompt,answer:f,unit:'chemical formula',sf:null,kind:'identity',given:part(mass,'g unknown'),steps:[],hints:['Find n with PV = nRT.','Calculate molar mass = sample mass / n.','Compare that value with noble gases and diatomic elements on the periodic table.'],solutionExtra:`n = PV/(RT) = ${fmt(P)} × ${fmt(V)} / (${R} × ${fmt(T)}) = ${fmt(P*V/(R*T),4)} mol. M = ${fmt(mass,4)} g / n ≈ ${fmt(mm(f),4)} g/mol, corresponding to ${fhtml(f)}.`,gasData:{P,V,T,mass},builderData:{type:'gasIdentity',P,V,T,mass}};}
+function makeGas(course){const kind=pick(course==='3A'?['volume','mass','stp','stp','identity']:['volume','mass','gasgas','stp','identity']);if(kind==='stp')return makeSTPPractice();if(kind==='identity'){const f=pick(unknownGases),T=(f==='Br2'||f==='I2')?650:measurement(295,385),P=measurement(.82,1.7),V=measurement(1.5,4.2),mass=Number((P*V*mm(f)/(R*T)).toPrecision(4));const prompt=`A <span class="measure">${fmt(mass,4)} g</span> unknown sample occupies <span class="measure">${fmt(V)} L</span> at <span class="measure">${fmt(P)} atm</span> and <span class="measure">${fmt(T)} K</span>. It is a noble gas or one of the seven diatomic elements. Identify its formula. (Br₂ and I₂ samples are heated for this question.)`;return {e:null,mode:'Gas identity',prompt,answer:f,unit:'chemical formula',sf:null,kind:'identity',given:part(mass,'g unknown'),steps:[],hints:['Find n with PV = nRT.','Calculate molar mass = sample mass / n.','Compare that value with noble gases and diatomic elements on the periodic table.'],solutionExtra:`n = PV/(RT) = (${fmt(P)} × ${fmt(V)}) / (${R} × ${fmt(T)}) = ${fmt(P*V/(R*T),4)} mol. M = ${fmt(mass,4)} g / n ≈ ${fmt(mm(f),4)} g/mol, corresponding to ${fhtml(f)}.`,gasData:{P,V,T,mass},builderData:{type:'gasIdentity',P,V,T,mass}};}
  const gasE=eqs.filter(e=>e.gas&&e.rhs.some(x=>e.gas.includes(x[0]))),e=pick(gasE),gasProd=pick(e.rhs.filter(x=>e.gas.includes(x[0])))[0];let from=pick(e.lhs)[0],to=gasProd;if(kind==='gasgas'){const candidates=e.lhs.filter(x=>e.gas.includes(x[0]));if(!candidates.length)return makeGas(course);from=pick(candidates)[0];}
  const P=measurement(.85,1.45),T=measurement(298,390),v=measurement(2.2,15),g=measurement(2,18);let given,steps,prompt;
  if(kind==='volume'){given=part(g,'g '+from);steps=[massToMol(from),ratio(e,from,to),factor('ideal-out-'+to,'mol '+to,'L '+to,part(R*T,'L '+to),part(P,'mol '+to),'PV = nRT')];prompt=`At <span class="measure">${fmt(P)} atm</span> and <span class="measure">${fmt(T)} K</span>, what volume of gaseous ${fhtml(to)} is produced from <span class="measure">${fmt(g)} g</span> ${fhtml(from)}? Assume the other reactant is in excess.`;}
@@ -928,9 +938,9 @@ function newExample(){const l=levelById(state.level);state.noLab=true;let ex;try
 function exEquation(q){return q.equationHTML||(q.e?rxn(q.e):'');}
 function finalText(q){if(q.finalExplain)return q.finalExplain;if(q.kind==='choice')return 'Answer: '+(q.options.find(o=>o.key===q.answer)?.html||'');return 'Round to '+q.sf+' significant figures: <b>'+escape(fmt(q.answer,q.sf))+' '+unitHTML(q.unit)+'</b>';}
 function renderExample(){const q=state.ex,l=levelById(state.level),n=q.guide.length,shown=q.guide.slice(0,state.exStep);
- byId('exampleBox').innerHTML='<span class="ex-label">Worked example · watch first, then try one</span><div class="idea"><span aria-hidden="true">💡</span><div>'+l.idea+'</div></div><div class="question"><div class="equation">'+exEquation(q)+'</div><p class="prompt">'+q.prompt+'</p></div>'+illustrationHTML(q,state.exStep)+
- '<ol class="ex-steps">'+shown.map((s,k)=>'<li><div class="ex-title">Step '+(k+1)+' of '+n+' · '+escape(s.title)+'</div><div class="ex-ask">'+s.ask+'</div><div class="work">'+s.explain+'</div></li>').join('')+'</ol>'+
- (state.exStep>=n?'<div class="ex-answer">✅ '+finalText(q)+'</div>':'')+
+ byId('exampleBox').innerHTML='<span class="ex-label">Worked example · watch first, then try one</span><div class="idea"><span aria-hidden="true">💡</span><div>'+mT(l.idea)+'</div></div><div class="question"><div class="equation">'+exEquation(q)+'</div><p class="prompt">'+mT(q.prompt)+'</p></div>'+illustrationHTML(q,state.exStep)+
+ '<ol class="ex-steps">'+shown.map((s,k)=>'<li><div class="ex-title">Step '+(k+1)+' of '+n+' · '+escape(s.title)+'</div><div class="ex-ask">'+mT(s.ask)+'</div><div class="work">'+mD(s.explain)+'</div></li>').join('')+'</ol>'+
+ (state.exStep>=n?'<div class="ex-answer">✅ '+mT(finalText(q))+'</div>':'')+
  '<div class="ex-actions">'+(state.exStep<n?'<button type="button" class="btn primary big-next" data-ex="next">Show the next step ▶ <small style="opacity:.95;font-weight:600">('+(state.exStep+1)+' of '+n+')</small></button>':'<button type="button" class="btn primary big-next" data-ex="try">✏️ My turn →</button>')+'<button type="button" class="link-btn" data-ex="another">🔁 Another example</button>'+(state.exStep<n?'<button type="button" class="link-btn" data-ex="all">Show all steps</button>':'')+'</div>';updateCoach();}
 function exAction(a){if(a==='next')state.exStep++;else if(a==='all')state.exStep=state.ex.guide.length;else if(a==='another'){newExample();ensurePlayVisible();return}else if(a==='try'){state.learnPhase='try';state.guideOn=true;newQuestion();ensurePlayVisible();return}renderExample();
  if(a==='next'){const nx=byId('exampleBox').querySelector('[data-ex="next"]'),tgt=nx?byId('exampleBox').querySelector('.ex-actions'):byId('exampleBox').querySelector('.ex-answer');tgt?.scrollIntoView({block:'nearest',behavior:reduceMotion()?'auto':'smooth'});(nx||byId('exampleBox').querySelector('[data-ex="try"]'))?.focus({preventScroll:true});}}
@@ -949,7 +959,7 @@ function newQuestion(){moleyMood('idle');byId('bottomNext').hidden=true;byId('ex
  else{q=practiceQuestion();byId('playHeadTitle').textContent=questModes.find(x=>x[0]===state.mode)[1];}
  q.kind=q.kind||'numeric';try{q.ddItem=ddCode(q)}catch(e){}q.attempted=false;q.guide=q.challenge?[]:buildGuide(q);q.alts=mistakeAlternatives(q);state.q=q;state.hintIndex=0;state.guideIdx=0;state.setupShown=false;
  state.builderStages=q.noBuilder?[]:buildStages(q);state.builderStageIndex=0;state.stageWork=state.builderStages.map(()=>null);state.slots=[];state.cards=[];
- byId('equation').innerHTML=q.reactionTask?bareReaction(q.e,q.reactionTask.kind):q.equationHTML||(q.e?rxn(q.e):'PV = nRT &nbsp; • &nbsp; M = m/n');byId('prompt').innerHTML=q.prompt||'';
+ byId('equation').innerHTML=q.reactionTask?bareReaction(q.e,q.reactionTask.kind):(q.equationHTML?mT(q.equationHTML):'')||(q.e?rxn(q.e):MATH?mT('PV = nRT')+' &nbsp; • &nbsp; '+MATH.v('M')+' = '+MATH.v('m')+'/'+MATH.v('n'):'PV = nRT &nbsp; • &nbsp; M = m/n');byId('prompt').innerHTML=mT(q.prompt||'');
  byId('topicTag').textContent=q.mode;byId('stepTag').textContent=q.reactionTask?'2-part question':q.guide.length?q.guide.length+' steps':state.builderStages.length?state.builderStages[0].steps.length+' conversion factors':'reason it out';
  byId('sigTag').textContent=q.sf?q.sf+' significant figures':q.kind==='choice'?'choose an answer':q.kind==='integer'?'whole number':'formula answer';byId('sigTag').hidden=false;
  byId('answer').value='';byId('answer').readOnly=false;byId('check').disabled=false;byId('answer').placeholder=q.kind==='identity'?'e.g. N2':q.kind==='integer'?'Whole number':'Enter your answer';
@@ -959,7 +969,7 @@ function newQuestion(){moleyMood('idle');byId('bottomNext').hidden=true;byId('ex
  if(state.view==='learn'){byId('builderToggleLabel').classList.add('hidden');}byId('guideToggle').checked=state.guideOn;renderStepper();renderAnswerArea();setReactionStage(q);renderChallenge(q);renderGuide();if(q.lab)renderTray();else{byId('trayQ').hidden=true;byId('trayQ').innerHTML='';}renderVideoLessons();}
 function renderAnswerArea(){const q=state.q,choice=isChoiceNow(q);
  byId('answerRow').classList.toggle('hidden',choice||q.kind==='lab'||(q.lab&&q.stage!=='apply'));byId('choiceBox').classList.toggle('hidden',!choice);
- if(choice){const opts=q.challenge?q.e.lhs.map(([f])=>({key:f,html:fhtml(f)})):q.options;byId('choiceBox').innerHTML='<div class="choice-label">Choose one:</div>'+opts.map(o=>'<button type="button" class="choice" data-choice="'+escape(o.key)+'">'+o.html+'</button>').join('');}
+ if(choice){const opts=q.challenge?q.e.lhs.map(([f])=>({key:f,html:fhtml(f)})):q.options;byId('choiceBox').innerHTML='<div class="choice-label">Choose one:</div>'+opts.map(o=>'<button type="button" class="choice" data-choice="'+escape(o.key)+'">'+mT(o.html)+'</button>').join('');}
  byId('unit').innerHTML=q.kind==='choice'||q.unit==='chemical formula'?'':unitHTML(q.unit);}
 function isChoiceNow(q){if(q.challenge)return !!q.challenge.stages[q.challenge.index].choice&&q.reactionTask.solved;return q.kind==='choice';}
 
@@ -969,19 +979,19 @@ function renderGuide(){const q=state.q,box=byId('guide'),on=state.guideOn&&q.gui
  const lock=state.view==='learn'&&on&&state.guideIdx<q.guide.length&&!q.scored;byId('answerRow').classList.toggle('locked',lock);byId('choiceBox').classList.toggle('locked',lock);updateCoach();box.hidden=!on;const art=state.view==='learn'&&!q.lab?illustrationHTML(q,q.scored?(q.guide||[]).length:state.guideIdx):'';byId('qArt').innerHTML=art;byId('qPath').innerHTML=!art&&state.guideOn&&!q.lab?pathHTML(q,state.guideIdx-1):'';if(!on)return;
  const g=q.guide,i=state.guideIdx;
  box.innerHTML='<div class="guide-head"><b>🪜 Step-by-step</b><span>'+Math.min(i,g.length)+' of '+g.length+' steps done</span></div><ol class="guide-steps">'+g.map((s,k)=>{
-  const lab='Step '+(k+1)+' of '+g.length+' · '+escape(s.title);if(k<i)return '<li class="done"><div class="g-title">✓ '+lab+'</div><div class="g-work">'+s.explain+'</div></li>';
+  const lab='Step '+(k+1)+' of '+g.length+' · '+escape(s.title);if(k<i)return '<li class="done"><div class="g-title">✓ '+lab+'</div><div class="g-work">'+mD(s.explain)+'</div></li>';
   if(k>i)return '<li class="later"><div class="g-title">'+lab+'</div></li>';
-  let body='<div class="g-ask">'+s.ask+'</div>';
-  if(s.setup)body+=state.setupShown?'<div class="g-setup">'+s.setup+' = ?</div>':'<button type="button" class="link-btn" data-guide="setup">Show me the setup</button>';
+  let body='<div class="g-ask">'+mT(s.ask)+'</div>';
+  if(s.setup)body+=state.setupShown?'<div class="g-setup">'+mT(s.setup)+' = ?</div>':'<button type="button" class="link-btn" data-guide="setup">Show me the setup</button>';
   if(s.kind==='numeric')body+='<div class="g-row"><input id="guideInput" type="text" inputmode="decimal" autocomplete="off" aria-label="Answer for '+escape(s.title)+'" placeholder="Your number"><span class="unit">'+unitHTML(s.unit||'')+'</span><button type="button" class="primary" data-guide="check">Check step</button></div>'+(s.exact?'':'<div class="g-note">Keep extra digits here. Round only the final answer.</div>');
-  else if(s.kind==='choice')body+='<div class="g-row">'+s.options.map(o=>'<button type="button" class="choice small" data-guide-choice="'+escape(o.key)+'">'+o.html+'</button>').join('')+'</div>';
+  else if(s.kind==='choice')body+='<div class="g-row">'+s.options.map(o=>'<button type="button" class="choice small" data-guide-choice="'+escape(o.key)+'">'+mT(o.html)+'</button>').join('')+'</div>';
   else body+='<div class="g-row"><button type="button" class="primary" data-guide="ok">Got it →</button></div>';
   body+='<div class="g-msg" id="guideMsg" role="status"></div><button type="button" class="link-btn" data-guide="reveal">Show me this step</button>';
   return '<li class="current"><div class="g-title">👉 '+lab+'</div>'+body+'</li>';}).join('')+'</ol>'+
   (i>=g.length?'<div class="g-finish">🎉 All steps done! '+(q.kind==='choice'?'Now choose the final answer below.':q.sf?'Now round to <b>'+q.sf+' significant figures</b> and enter the final answer below.':'Enter the final answer below.')+'</div>':'');}
 function guideAdvance(earned){const q=state.q;if(earned){moleyMood('correct');P.guideSteps++;addXP(2);q.guideUsed=true;}else{q.usedHelp=true;q.guideUsed=true;}state.guideIdx++;state.setupShown=false;renderGuide();checkAchievements();
  const cur=byId('guide').querySelector('li.current')||byId('guide').querySelector('.g-finish');cur?.scrollIntoView({block:'nearest',behavior:reduceMotion()?'auto':'smooth'});const inp=byId('guideInput');if(inp)inp.focus({preventScroll:true});else if(state.guideIdx>=q.guide.length){const a=isChoiceNow(q)?byId('choiceBox').querySelector('button'):byId('answer');a?.focus({preventScroll:true});}}
-function guideMsg(type,html){moleyMood(MOLEY_MOOD[type]||'idle');const el=byId('guideMsg');if(el){el.className='g-msg '+type;el.innerHTML=html;}}
+function guideMsg(type,html){moleyMood(MOLEY_MOOD[type]||'idle');const el=byId('guideMsg');if(el){el.className='g-msg '+type;el.innerHTML=mT(html);}}
 function checkGuideStep(){const s=state.q.guide[state.guideIdx],raw=byId('guideInput').value.trim();if(!raw){guideMsg('info','Type a number first.');return}const n=parseValue(raw);if(!Number.isFinite(n)){guideMsg('info',decimalComma(raw)?'Use a period for decimals: type 2.5, not 2,5.':'Type a number such as 0.250 or 2.5E-1.');return}
  const tol=s.exact?1e-9:Math.max(Math.abs(s.answer)*.015,1e-12);if(Math.abs(n-s.answer)<=tol){guideAdvance(true);return}
  const f=state.q.steps?.[state.guideIdx],dg=ddDiagnose(n,s.answer,s.unit);let tip='Not yet. '+(dg?dg.msg:f?'Check whether to multiply or divide, then try again.':'Recheck your arithmetic.');
@@ -990,7 +1000,7 @@ function checkGuideStep(){const s=state.q.guide[state.guideIdx],raw=byId('guideI
 function guideChoice(key){const q=state.q,s=q.guide[state.guideIdx];if(key===s.answer){const last=state.guideIdx===q.guide.length-1;guideAdvance(true);if(last&&q.kind==='choice'&&s.answer===q.answer&&!q.challenge)checkChoice(q.answer);return}guideMsg('bad','Not that one. Look back at your numbers from the earlier steps.');}
 
 /* ================= Answer checking ================= */
-function setFeedback(type,html){moleyMood(MOLEY_MOOD[type]||'idle');if(type==='close')html='<div class="result-title"><span aria-hidden="true">⚠️</span><strong>Close! Fix your sig figs</strong></div>'+html;const el=byId('feedback');el.className='feedback '+type;el.setAttribute('role',type==='bad'?'alert':'status');el.innerHTML=(type==='good'||type==='bad'?'<div class="result-title"><span aria-hidden="true">'+(type==='good'?'✓':'✕')+'</span><strong>'+(type==='good'?pick(['Nice work!','You got it!','Great job!','Nailed it!']):'Not correct yet, try again')+'</strong></div>':'')+'<div>'+html+'</div>';byId('bottomNext').hidden=!((type==='good'||type==='close')&&state.q?.scored);byId('skipQ').hidden=state.view!=='learn'||!!state.q?.scored;if(state.q)updateCoach();if(type==='bad'){el.focus({preventScroll:true});if(window.ddView)ddView.reveal(el,{keep:document.querySelector('#play .question')});else el.scrollIntoView({block:'nearest',behavior:reduceMotion()?'auto':'smooth'});}}
+function setFeedback(type,html){moleyMood(MOLEY_MOOD[type]||'idle');if(type==='close')html='<div class="result-title"><span aria-hidden="true">⚠️</span><strong>Close! Fix your sig figs</strong></div>'+html;const el=byId('feedback');el.className='feedback '+type;el.setAttribute('role',type==='bad'?'alert':'status');el.innerHTML=(type==='good'||type==='bad'?'<div class="result-title"><span aria-hidden="true">'+(type==='good'?'✓':'✕')+'</span><strong>'+(type==='good'?pick(['Nice work!','You got it!','Great job!','Nailed it!']):'Not correct yet, try again')+'</strong></div>':'')+'<div>'+mT(html)+'</div>';byId('bottomNext').hidden=!((type==='good'||type==='close')&&state.q?.scored);byId('skipQ').hidden=state.view!=='learn'||!!state.q?.scored;if(state.q)updateCoach();if(type==='bad'){el.focus({preventScroll:true});if(window.ddView)ddView.reveal(el,{keep:document.querySelector('#play .question')});else el.scrollIntoView({block:'nearest',behavior:reduceMotion()?'auto':'smooth'});}}
 function countAttempt(q){if(!q.attempted){q.attempted=true;P.attempts++;save();renderStatus();}}
 
 /* Mistake catchers (shared across ItsDrDan games): name the slip in a wrong numeric answer instead of "check your work".
@@ -1047,12 +1057,12 @@ function checkChoice(key){const q=state.q;if(q.challenge){checkChallengeAnswer(q
 
 /* ================= Hints and solutions ================= */
 function hint(){const q=state.q;if(q.reactionTask&&!q.reactionTask.solved){reactionMessage('info','Reaction type: '+q.reactionTask.type+'. Recipe: '+recipeHints[q.reactionTask.type]+'. Check product formulas before balancing.');q.usedHelp=true;return}
- const i=Math.min(state.hintIndex,q.hints.length-1);q.usedHelp=true;moleyMood('thinking');byId('hintBox').className='detail show';byId('hintBox').innerHTML='<h3>Hint '+(i+1)+' of '+q.hints.length+'</h3>'+escape(q.hints[i]).replace(/\b([A-Z][a-z]?\d*(?:[A-Z][a-z]?\d*)*)\b/g,s=>/\d/.test(s)?fhtml(s):s);state.hintIndex=Math.min(i+1,q.hints.length-1);}
+ const i=Math.min(state.hintIndex,q.hints.length-1);q.usedHelp=true;moleyMood('thinking');byId('hintBox').className='detail show';byId('hintBox').innerHTML='<h3>Hint '+(i+1)+' of '+q.hints.length+'</h3>'+mT(escape(q.hints[i]).replace(/\b([A-Z][a-z]?\d*(?:[A-Z][a-z]?\d*)*)\b/g,s=>/\d/.test(s)?fhtml(s):s));state.hintIndex=Math.min(i+1,q.hints.length-1);}
 function solution(){const q=state.q;if(q.reactionTask&&!q.reactionTask.solved){showReaction();q.usedHelp=true;return}q.usedHelp=true;if(!q.attempted&&!q.firstSlip)q.firstSlip='revealed';q.solutionShown=true;let html='<h3>Worked solution</h3>';
- if(q.guide&&q.guide.length){html+='<ol class="sol-steps">'+q.guide.map(s=>'<li><b>'+escape(s.title)+':</b> '+s.explain+'</li>').join('')+'</ol>';}
- if(q.steps&&q.steps.length){html+='<div class="stepnote">All together:</div><div class="solution-chain">'+amount(q.given)+q.steps.map(f=>' <b>×</b> '+factHTML(f)).join('')+' <b>=</b> '+escape(fmt(q.chainAnswer??q.answer,q.chainAnswer!=null?4:q.sf||4))+' '+unitHTML(q.chainUnit||q.unit)+'</div>';}
- if(q.solutionExtra)html+='<div class="stepnote">'+q.solutionExtra+'</div>';
- html+='<div class="stepnote final-line">'+(q.challenge?'':finalText(q))+'</div><div class="stepnote">Viewing the solution still earns a little XP. Try the next one on your own for full points!</div>';
+ if(q.guide&&q.guide.length){html+='<ol class="sol-steps">'+q.guide.map(s=>'<li><b>'+escape(s.title)+':</b> '+mD(s.explain)+'</li>').join('')+'</ol>';}
+ if(q.steps&&q.steps.length){html+='<div class="stepnote">All together:</div><div class="solution-chain">'+(MATH?mEq(amount(q.given)+q.steps.map(f=>' × '+factHTML(f)).join('')+' = '+escape(fmt(q.chainAnswer??q.answer,q.chainAnswer!=null?4:q.sf||4))+' '+unitHTML(q.chainUnit||q.unit)):amount(q.given)+q.steps.map(f=>' <b>×</b> '+factHTML(f)).join('')+' <b>=</b> '+escape(fmt(q.chainAnswer??q.answer,q.chainAnswer!=null?4:q.sf||4))+' '+unitHTML(q.chainUnit||q.unit))+'</div>';}
+ if(q.solutionExtra)html+='<div class="stepnote">'+(q.lab?mT:mD)(q.solutionExtra)+'</div>';
+ html+='<div class="stepnote final-line">'+(q.challenge?'':mT(finalText(q)))+'</div><div class="stepnote">Viewing the solution still earns a little XP. Try the next one on your own for full points!</div>';
  byId('solution').className='detail show';byId('solution').innerHTML=html;}
 
 /* ================= CHEM 1A challenge flow ================= */
