@@ -1219,7 +1219,7 @@ function celebrate(){if(reduceMotion()||document.visibilityState==='hidden')retu
 /* ================= Videos ================= */
 /* "How we solve it in class" card (shared games/brand/methods.v1.js), picked from the same topic as the video suggestions */
 const METHOD_OF={mass:'stoich.mass',moleRatio:'stoich.moleRatio',solution:'stoich.solution',titration12:'stoich.solution',gasVolume:'stoich.gasSTP',gasIdeal:'stoich.gasIdeal',limiting:'stoich.limiting',yield:'stoich.yield',recipe:'stoich.recipe'};
-function methodCard(q){if(!window.ddMethod||!q||q.reactionTask&&!q.reactionTask.solved)return '';let id=q.mode&&q.mode.startsWith('Recipe')?(q.mode.includes('limiting')?'stoich.limiting':'stoich.recipe'):(q.mode&&/limiting|leftover/i.test(q.mode)?'stoich.limiting':'');
+function methodCard(q){if(!window.ddMethod||!q||q.reactionTask&&!q.reactionTask.solved)return '';let id=q.mode&&q.mode.startsWith('Recipe')?(q.mode.includes('limiting')?'stoich.limiting':'stoich.recipe'):(q.mode&&/limiting|leftover/i.test(q.mode)?'stoich.limiting':q.mode&&/percent yield/i.test(q.mode)?'stoich.yield':'');
  if(!id){const k=videoRecommendations(q).find(x=>METHOD_OF[x]);id=k?METHOD_OF[k]:''}return id?ddMethod.html(id):''}
 function videoRecommendations(q){
  if(q.level){const l=levelById(q.level);return [...new Set([l.video,q.level==='limit'?'yield':q.level==='yield'?'limiting':'moleRatio','practice'])];}
