@@ -208,6 +208,7 @@ dialog{border:0;border-radius:18px;box-shadow:0 24px 80px #14173855;padding:0;wi
 <script src="https://itsdrdan.github.io/games/brand/icons.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/party.v1.js" defer></script>
+<script src="https://itsdrdan.github.io/games/brand/methods.v1.js" defer></script>
 <style>/* sweep 2026-11-05: keep the top bar inside a 375px phone screen */@media(max-width:400px){.tb{gap:5px;padding:0 8px}.seg button{padding:6px 8px}.tb-streak{padding:5px 7px}.tb-btn{padding:6px 9px}.tb-brand img{width:34px;height:34px}}</style>
 <style>/* sweep 2026-11-05: top bar fits tablet and Canvas widths */@media(max-width:800px){.tb-brand span,.tb-btn span{display:none}}
 /* Limiting-Reactant Tray */
@@ -1116,6 +1117,7 @@ function solution(){const q=state.q;if(q.reactionTask&&!q.reactionTask.solved){s
  if(q.guide&&q.guide.length){html+='<ol class="sol-steps">'+q.guide.map(s=>'<li><b>'+escape(s.title)+':</b> '+mD(s.explain)+'</li>').join('')+'</ol>';}
  if(q.steps&&q.steps.length){html+='<div class="stepnote">All together:</div><div class="solution-chain">'+(MATH?mEq(amount(q.given)+q.steps.map(f=>' × '+factHTML(f)).join('')+' = '+escape(fmt(q.chainAnswer??q.answer,q.chainAnswer!=null?4:q.sf||4))+' '+unitHTML(q.chainUnit||q.unit)):amount(q.given)+q.steps.map(f=>' <b>×</b> '+factHTML(f)).join('')+' <b>=</b> '+escape(fmt(q.chainAnswer??q.answer,q.chainAnswer!=null?4:q.sf||4))+' '+unitHTML(q.chainUnit||q.unit))+'</div>';}
  if(q.solutionExtra)html+='<div class="stepnote">'+(q.lab?mT:mD)(q.solutionExtra)+'</div>';
+ html+=methodCard(q);
  html+='<div class="stepnote final-line">'+(q.challenge?'':mT(finalText(q)))+'</div><div class="stepnote">Viewing the solution still earns a little XP. Try the next one on your own for full points!</div>';
  byId('solution').className='detail show';byId('solution').innerHTML=html;}
 
@@ -1215,6 +1217,10 @@ function celebrate(){if(reduceMotion()||document.visibilityState==='hidden')retu
  celebrationFrame=requestAnimationFrame(draw);}
 
 /* ================= Videos ================= */
+/* "How we solve it in class" card (shared games/brand/methods.v1.js), picked from the same topic as the video suggestions */
+const METHOD_OF={mass:'stoich.mass',moleRatio:'stoich.moleRatio',solution:'stoich.solution',titration12:'stoich.solution',gasVolume:'stoich.gasSTP',gasIdeal:'stoich.gasIdeal',limiting:'stoich.limiting',yield:'stoich.yield',recipe:'stoich.recipe'};
+function methodCard(q){if(!window.ddMethod||!q||q.reactionTask&&!q.reactionTask.solved)return '';let id=q.mode&&q.mode.startsWith('Recipe')?(q.mode.includes('limiting')?'stoich.limiting':'stoich.recipe'):(q.mode&&/limiting|leftover/i.test(q.mode)?'stoich.limiting':'');
+ if(!id){const k=videoRecommendations(q).find(x=>METHOD_OF[x]);id=k?METHOD_OF[k]:''}return id?ddMethod.html(id):''}
 function videoRecommendations(q){
  if(q.level){const l=levelById(q.level);return [...new Set([l.video,q.level==='limit'?'yield':q.level==='yield'?'limiting':'moleRatio','practice'])];}
  const acid=q.e&&['Acid neutralization','Sulfuric acid neutralization'].includes(q.e.name);
@@ -1282,7 +1288,7 @@ byId('reference').onclick=()=>byId('referenceDialog').showModal();byId('closeRef
   ['#trailSteps','Every level has the same 3 steps. <b>1 Watch</b>: read a solved example, no typing. <b>2 Try with help</b>: solve one small step at a time. <b>3 On your own</b>: the whole problem, double points.'],
   ['#coach','The <b>blue bar</b> always says what to do next. Stuck? Read it first.'],
   ['#guide','<b>🪜 Step-by-step</b> checks one step at a time. Some CHEM 3A problems start with an <b>unbalanced</b> equation, so step 1 is <b>Balance the equation</b>. For two reactants, find how much product <b>each</b> one could make; the one that makes less is limiting.'],
-  ['#play .actions','Stuck on a problem? <b>💡 Hint</b> gives a clue. <b>👀 Show answer</b> shows the worked answer (less XP). After a right answer, <b>Next question →</b> shows up under the explanation.'],
+  ['#play .actions','Stuck on a problem? <b>💡 Hint</b> gives a clue. <b>👀 Show answer</b> shows the worked answer (less XP). Under it, <b>📋 How we solve it in class</b> lists the steps the way Dr. Dan does them in class. After a right answer, <b>Next question →</b> shows up under the explanation.'],
   ['#next','<b>Skip ↻</b> gives you a different problem.'],
   ['#videoSection','🎬 <b>Video lessons</b>: still stuck? A short lesson from Dr. Dan, picked for the problem you are on.'],
   ['#reference','📘 <b>Yellow Sheet</b>: the periodic table, conversions, and constants. Molar masses come from here.'],
