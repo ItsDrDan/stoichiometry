@@ -641,10 +641,10 @@ function makeRatioPick(){
  const right=opt('right',cT+' mol '+fhtml(to),cF+' mol '+fhtml(from));
  const pool=[opt('flipped',cF+' mol '+fhtml(from),cT+' mol '+fhtml(to))];
  if(cF!==cT)pool.push(opt('ones','1 mol '+fhtml(to),'1 mol '+fhtml(from)));
- if(others.length){const o=pick(others);pool.push(opt('other',coeff(e,o)+' mol '+fhtml(o),cF+' mol '+fhtml(from)));}
+ let oth='';if(others.length){const o=pick(others);oth=o;pool.push(opt('other',coeff(e,o)+' mol '+fhtml(o),cF+' mol '+fhtml(from)));}
  pool.push(opt('grams',cT+' g '+fhtml(to),cF+' g '+fhtml(from)));
  const seen=new Set([right.html]),opts=[right];for(const o of shuffle(pool)){if(!seen.has(o.html)&&opts.length<4){seen.add(o.html);opts.push(o)}}
- const why={flipped:'That one is upside down. The given unit (mol '+from+') must be on the bottom so it cancels.',ones:'Coefficients matter. Use the numbers in front of each formula, not 1 : 1.',other:'That ratio uses the wrong substance on top.',grams:'Coefficients compare MOLES, never grams.'};
+ const why={flipped:'That one is upside down. The given unit (mol '+from+') must be on the bottom so it cancels.',ones:'Coefficients matter. Use the numbers in front of each formula, not 1 : 1.',other:oth?'That ratio has '+fhtml(oth)+' on top, but you want moles of '+fhtml(to)+'. The substance you want goes on top.':'That ratio uses the wrong substance on top.',grams:'Coefficients compare MOLES, never grams.'};
  return {e,mode:'Read the mole ratio',kind:'choice',prompt:`You know moles of ${fhtml(from)} and want moles of ${fhtml(to)}. Which conversion factor do you multiply by?`,options:shuffle(opts),answer:'right',wrongWhy:why,steps:[],unit:'choice',sf:null,noBuilder:true,
   hints:['Find the coefficient in front of '+from+' ('+cF+') and in front of '+to+' ('+cT+').','Desired on top, given on the bottom.'],
   guide:[{title:'Read the coefficients',ask:`What is the coefficient of ${fhtml(to)} in the balanced equation?`,explain:`${fhtml(to)} has a coefficient of <b>${cT}</b> and ${fhtml(from)} has a coefficient of <b>${cF}</b>.`,kind:'numeric',answer:cT,unit:'',exact:true},
