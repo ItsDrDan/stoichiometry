@@ -60,6 +60,9 @@ function checkGuideAndBuilder(q, want, tag) {
   noOldMethod(q, g, tag);
   return g;
 }
+/* addition/subtraction rule: the leftover keeps the fewest decimal places of start and used (3 sig figs each); that sets the answer's sig figs */
+const lastPlace = (v, n = 3) => n - 1 - Number((v * (1 + 1e-12)).toExponential(n - 1).split('e')[1]);
+const sfLeft = (start, used) => { const dp = Math.min(lastPlace(start), lastPlace(used)), r = Math.round((start - used) * (1 + 1e-12) * 10 ** dp) / 10 ** dp; return dp + 1 + Number(r.toExponential(9).split('e')[1]); };
 const N = +process.argv[2] || 400;
 const counts = { mass: 0, soln: 0, gas: 0, challenge: 0, learn: 0, balance: 0 };
 for (const course of ['3A', '1A']) {
@@ -73,15 +76,16 @@ for (const course of ['3A', '1A']) {
       ok(q.unit === 'g ' + (isLeft ? want.ex : prod), tag + ': unit ' + q.unit);
       ok(text(q.solutionExtra).includes(want.lim + ' makes less'), tag + ': solution names the limiting reactant');
       ok(!isLeft || want.leftover > 0, tag + ': leftover is positive');
+      const st = want.lim === a ? m[1] : m[0]; ok(q.sf === (isLeft ? sfLeft(st, st - want.leftover) : 3) && q.sf >= 2, tag + ': sig figs ' + q.sf);
       checkGuideAndBuilder(q, want, tag); counts.mass++; }
     /* CHEM 1A Solution Lab and Gas Explorer two-reactant variants (shown to 1A; checked for both) */
     { const q = G('solutionVariant')(), tag = course + ' soln ' + text(q.prompt), m = nums(q.prompt), d = q.builderData;
       const want = solve(q.e, d.prod, m[0], m[2], 'soln', { MA: m[1], MB: m[3] });
-      if (q.unit === '%') ok(close(q.answer, m[4] / want.theory * 100), tag + ': % yield'); else ok(close(q.answer, want.leftover), tag + ': leftover ' + q.answer + ' vs ' + want.leftover);
+      if (q.unit === '%') ok(close(q.answer, m[4] / want.theory * 100), tag + ': % yield'); else { ok(close(q.answer, want.leftover), tag + ': leftover ' + q.answer + ' vs ' + want.leftover); const [[a]] = q.e.lhs, s0 = want.lim === a ? m[2] * m[3] / 1000 : m[0] * m[1] / 1000; ok(q.sf === Math.min(3, sfLeft(s0, s0 - want.leftover / molar(want.ex))) && q.sf >= 2, tag + ': sig figs ' + q.sf); }
       checkGuideAndBuilder(q, want, tag); counts.soln++; }
     { const q = G('gasVariant')(), tag = course + ' gas ' + text(q.prompt), m = nums(q.prompt), d = q.builderData;
       const left = !/percent yield/.test(q.prompt), want = solve(q.e, d.prod, m[2], m[3], 'gas', { P: m[0], T: m[1] });
-      if (!left) ok(close(q.answer, m[4] / want.theory * 100), tag + ': % yield'); else ok(close(q.answer, want.leftover), tag + ': leftover ' + q.answer + ' vs ' + want.leftover);
+      if (!left) ok(close(q.answer, m[4] / want.theory * 100), tag + ': % yield'); else { ok(close(q.answer, want.leftover), tag + ': leftover ' + q.answer + ' vs ' + want.leftover); const s0 = want.lim === q.e.lhs[0][0] ? m[3] : m[2]; ok(q.sf === sfLeft(s0, s0 - want.leftover) && q.sf >= 2, tag + ': sig figs ' + q.sf); }
       checkGuideAndBuilder(q, want, tag); counts.gas++; }
     /* CHEM 1A Challenge Mode limiting stages */
     { let q; for (let t = 0; t < 30; t++) { q = G('makeChallenge')(); if (/limiting/.test(q.mode)) break; }
